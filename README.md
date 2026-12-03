@@ -69,12 +69,3 @@ Aplikasi web berjalan di `http://localhost:5173`.
 | `POST` | `/api/loans` | Catat peminjaman baru |
 | `PATCH` | `/api/loans/:id/return` | Proses pengembalian alat |
 
-## Upload ke GitHub & Zip untuk LMS
-
-1. Buat repository baru di GitHub, lalu hubungkan dan push:
-   ```bash
-   git remote add origin https://github.com/<username>/<nama-repo>.git
-   git branch -M main
-   git push -u origin main
-   ```
-2. Untuk file `.zip` di LMS, Anda bisa mengompres folder proyek ini (atau jalankan `git archive -o labloan-week11.zip HEAD` agar `node_modules` tidak ikut terbawa dan ukuran zip tetap ringan).
