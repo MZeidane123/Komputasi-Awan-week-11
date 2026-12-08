@@ -31,6 +31,10 @@ app.use('/api/tools', toolsRoutes);
 app.use('/api/borrowers', borrowersRoutes);
 app.use('/api/loans', loansRoutes);
 
-app.listen(PORT, () => {
-  console.log(`LabLoan HTTP API server listening on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`LabLoan HTTP API server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;

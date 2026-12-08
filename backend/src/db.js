@@ -5,7 +5,10 @@ import bcrypt from 'bcryptjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const SEED_DIR = path.join(__dirname, '..', 'data');
+const SEED_PATH = path.join(SEED_DIR, 'db.json');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_VERCEL ? '/tmp' : SEED_DIR;
 const DB_PATH = path.join(DATA_DIR, 'db.json');
 
 function createSeedData() {
@@ -101,6 +104,11 @@ export function readDb() {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(DB_PATH)) {
+    if (IS_VERCEL && fs.existsSync(SEED_PATH)) {
+      const seedRaw = fs.readFileSync(SEED_PATH, 'utf-8');
+      fs.writeFileSync(DB_PATH, seedRaw, 'utf-8');
+      return JSON.parse(seedRaw);
+    }
     const seed = createSeedData();
     fs.writeFileSync(DB_PATH, JSON.stringify(seed, null, 2), 'utf-8');
     return seed;
