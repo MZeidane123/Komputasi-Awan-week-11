@@ -6,22 +6,43 @@ Aplikasi full-stack **LabLoan** yang terdiri dari **Front-End (React + Vite)** d
 
 ```text
 week11/
-├── backend/                # Express HTTP REST API (port 5000)
-│   ├── data/db.json        # Penyimpanan data JSON (auto-generated saat server jalan)
+├── backend/                     # Express HTTP REST API (port 5000)
+│   ├── data/
+│   │   └── db.json              # Data awal & penyimpanan JSON lokal
 │   ├── src/
-│   │   ├── middleware/auth.js
-│   │   ├── routes/         # auth, dashboard, tools, borrowers, loans
-│   │   └── db.js
+│   │   ├── middleware/
+│   │   │   └── auth.js          # Middleware autentikasi JWT
+│   │   ├── routes/
+│   │   │   ├── auth.js          # Login, register, dan profil sesi
+│   │   │   ├── borrowers.js     # CRUD daftar peminjam
+│   │   │   ├── dashboard.js     # Statistik ringkasan & tren
+│   │   │   ├── loans.js         # Transaksi peminjaman & pengembalian
+│   │   │   └── tools.js         # CRUD daftar alat
+│   │   └── db.js                # Utilitas baca/tulis database JSON
 │   ├── package.json
-│   └── server.js
-└── frontend/               # React + Vite SPA (port 5173)
-    ├── src/
-    │   ├── api/httpClient.js
-    │   ├── pages/          # Auth, Dashboard, Tools, Borrowers, Loans, Overdue
-    │   ├── App.jsx
-    │   ├── index.css
-    │   └── main.jsx
-    └── package.json
+│   ├── server.js
+│   └── vercel.json              # Konfigurasi deploy Express ke Vercel
+├── frontend/                    # React + Vite SPA (port 5173)
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── httpClient.js    # HTTP client (fetch) ke REST API
+│   │   ├── pages/
+│   │   │   ├── AuthPage.jsx     # Halaman Login & Register
+│   │   │   ├── BorrowersPage.jsx# Halaman Daftar Peminjam
+│   │   │   ├── DashboardPage.jsx# Halaman Dashboard Ringkasan
+│   │   │   ├── LoansPage.jsx    # Halaman Transaksi Peminjaman
+│   │   │   ├── OverduePage.jsx  # Halaman Monitoring Keterlambatan
+│   │   │   ├── ProfilePage.jsx  # Halaman Profil Anggota Kelompok (/profil)
+│   │   │   └── ToolsPage.jsx    # Halaman Daftar Alat
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   ├── vercel.json              # Rewrite SPA agar route /profil aktif di Vercel
+│   └── vite.config.js
+├── .gitignore
+└── README.md
 ```
 
 ## Cara Menjalankan Secara Lokal
@@ -41,14 +62,14 @@ cd frontend
 npm install
 npm run dev
 ```
-Aplikasi web berjalan di `http://localhost:5173`.
+Aplikasi web berjalan di `http://localhost:5173` (halaman profil kelompok tersedia di `http://localhost:5173/profil`).
 
 ### Akun Demo Default
 - **Email:** `admin@labloan.id`
 - **Password:** `admin123`
 *(Atau daftar akun baru melalui halaman Register)*
 
-## Endpoint HTTP REST API (`http://localhost:5000/api`)
+## Endpoint HTTP REST API (`/api`)
 
 | Method | Endpoint | Deskripsi |
 | :--- | :--- | :--- |
@@ -68,4 +89,3 @@ Aplikasi web berjalan di `http://localhost:5173`.
 | `GET` | `/api/loans` | Riwayat peminjaman & filter status |
 | `POST` | `/api/loans` | Catat peminjaman baru |
 | `PATCH` | `/api/loans/:id/return` | Proses pengembalian alat |
-

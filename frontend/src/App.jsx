@@ -166,7 +166,7 @@ export default function App() {
             </button>
             <span className="http-pill">
               <span className="http-dot" />
-              {httpConnected ? 'HTTP API Connected (localhost:5000)' : 'HTTP API'}
+              {httpConnected ? 'HTTP API Connected' : 'HTTP API'}
             </span>
           </div>
         </header>
