@@ -15,13 +15,28 @@ import ToolsPage from './pages/ToolsPage';
 import BorrowersPage from './pages/BorrowersPage';
 import LoansPage from './pages/LoansPage';
 import OverduePage from './pages/OverduePage';
+import ProfilePage from './pages/ProfilePage';
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [activePage, setActivePage] = useState('dashboard');
+  const [isProfileRoute, setIsProfileRoute] = useState(
+    () => window.location.pathname === '/profil'
+  );
   const [overdueCount, setOverdueCount] = useState(0);
   const [httpConnected, setHttpConnected] = useState(false);
+
+  function navigateRoute(path) {
+    window.history.pushState({}, '', path);
+    setIsProfileRoute(path === '/profil');
+  }
+
+  useEffect(() => {
+    const onPopState = () => setIsProfileRoute(window.location.pathname === '/profil');
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   async function refreshBadge() {
     try {
@@ -60,6 +75,10 @@ export default function App() {
     setToken(null);
     setUser(null);
     setActivePage('dashboard');
+  }
+
+  if (isProfileRoute) {
+    return <ProfilePage onBack={() => navigateRoute('/')} />;
   }
 
   if (checkingAuth) {
@@ -137,10 +156,19 @@ export default function App() {
       <div className="main-area">
         <header className="topbar">
           <span className="topbar-title">{pageTitles[activePage]}</span>
-          <span className="http-pill">
-            <span className="http-dot" />
-            {httpConnected ? 'HTTP API Connected (localhost:5000)' : 'HTTP API'}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => navigateRoute('/profil')}
+            >
+              Profil Kelompok
+            </button>
+            <span className="http-pill">
+              <span className="http-dot" />
+              {httpConnected ? 'HTTP API Connected (localhost:5000)' : 'HTTP API'}
+            </span>
+          </div>
         </header>
 
         <main className="page-content">

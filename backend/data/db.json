@@ -16,7 +16,7 @@
       "name": "Mikroskop Binokuler",
       "category": "Optik",
       "stock": 8,
-      "available": 6,
+      "available": 5,
       "status": "Tersedia"
     },
     {
@@ -62,6 +62,15 @@
       "category": "Mikrokontroler",
       "stock": 15,
       "available": 12,
+      "status": "Tersedia"
+    },
+    {
+      "id": "t-1796741577336",
+      "code": "ALT-007",
+      "name": "asdas",
+      "category": "Elektronika",
+      "stock": 5,
+      "available": 5,
       "status": "Tersedia"
     }
   ],
@@ -148,6 +157,17 @@
       "qty": 2,
       "loanDate": "2026-12-02",
       "dueDate": "2026-12-09",
+      "returnDate": null,
+      "status": "Dipinjam"
+    },
+    {
+      "id": "l-1796741561027",
+      "code": "PJM-106",
+      "borrowerId": "b-1",
+      "toolId": "t-1",
+      "qty": 1,
+      "loanDate": "2026-12-08",
+      "dueDate": "2026-12-15",
       "returnDate": null,
       "status": "Dipinjam"
     }
